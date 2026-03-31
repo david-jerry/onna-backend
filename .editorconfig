@@ -1,0 +1,43 @@
+root = true
+
+[*]
+indent_style = space
+indent_size = 4
+end_of_line = lf
+charset = utf-8
+trim_trailing_whitespace = true
+insert_final_newline = true
+
+[*.py]
+max_line_length = 120
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.md]
+trim_trailing_whitespace = false
+
+[flake8]
+max-line-length = 124
+exclude = .git,__pycache__,env,venv,.venv,.mypy_cache,.pytest_cache,migrations
+extend-ignore = E203, W503
+
+[*.json]
+indent_size = 4
+insert_final_newline = unset
+
+[Makefile]
+indent_style = tab
+
+[*.ps1]
+end_of_line = crlf
+
+[tool.black]
+line-length = 124
+target-version = ['py38', 'py39', 'py310']
+skip-string-normalization = false
+
+[tool.isort]
+profile = "black"
+line_length = 124
+known_first_party = ["sui-byson",]
+known_third_party = ["fastapi", "pydantic",]

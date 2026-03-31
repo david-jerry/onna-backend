@@ -1,0 +1,40 @@
+# onna_be/.pre-commit-config.yaml
+# .pre-commit-config.yaml
+# Install hooks: uv run pre-commit install
+# Run manually: uv run pre-commit run --all-files
+# Update hooks: uv run pre-commit autoupdate
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-added-large-files
+        args: ['--maxkb=500']  # prevent huge files; adjust as needed
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.15.2
+    hooks:
+      - id: ruff-check
+        args: [--fix, --exit-non-zero-on-fix]  # auto-fix lint issues
+      - id: ruff-format                           # after check so fixes apply first
+
+  - repo: https://github.com/astral-sh/uv-pre-commit
+    rev: 0.10.6
+    hooks:
+      - id: uv-lock  # keeps uv.lock in sync with pyproject.toml
+
+  # Optional: explicit isort if you want separate control (Ruff's I rule often suffices)
+  # - repo: https://github.com/pycqa/isort
+  #   rev: 6.0.0
+  #   hooks:
+  #     - id: isort
+
+  - repo: https://github.com/codespell-project/codespell
+    rev: v2.4.1
+    hooks:
+      - id: codespell
+        files: \.(py|md|rst|txt|yaml|yml)$
+        args: [--write-changes, --ignore-words-list=wrt]  # add project-specific ignores if needed

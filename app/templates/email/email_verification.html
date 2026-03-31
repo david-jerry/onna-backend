@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Your Email - {{ project_name }}</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f9fafb;
+            color: #111827;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .wrapper {
+            width: 100%;
+            table-layout: fixed;
+            background-color: #f9fafb;
+            padding-bottom: 40px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            background-color: #0f172a;
+            padding: 32px;
+            text-align: center;
+        }
+
+        .header h1 {
+            color: #ffffff;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0;
+            letter-spacing: -0.025em;
+        }
+
+        .content {
+            padding: 40px 32px;
+            line-height: 1.6;
+        }
+
+        .greeting {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .text {
+            font-size: 16px;
+            color: #4b5563;
+            margin-bottom: 24px;
+        }
+
+        .cta-wrapper {
+            text-align: center;
+            margin: 32px 0;
+        }
+
+        .button {
+            background-color: #10b981;
+            /* Shadcn Emerald-500 (Success) */
+            color: #ffffff !important;
+            padding: 14px 28px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .footer {
+            padding: 32px;
+            background-color: #f9fafb;
+            border-top: 1px solid #e5e7eb;
+            text-align: center;
+            font-size: 13px;
+            color: #6b7280;
+        }
+
+        .footer-links a {
+            color: #3b82f6;
+            text-decoration: none;
+            margin: 0 8px;
+        }
+
+        .unsubscribe-text {
+            margin-top: 16px;
+            font-size: 12px;
+            color: #9ca3af;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrapper">
+        <div class="container">
+            <div class="header">
+                <h1>{{ project_name }}</h1>
+            </div>
+            <div class="content">
+                <div class="greeting">Welcome to the community, {{ user_name }}!</div>
+                <p class="text">
+                    Thanks for signing up for <strong>{{ project_name }}</strong>.
+                    Before we get started, we need to verify that this email address belongs to you.
+                </p>
+                <div class="cta-wrapper">
+                    <a href="{{ verification_url }}" class="button">Confirm Email Address</a>
+                </div>
+                <p class="text" style="font-size: 14px; color: #9ca3af;">
+                    If you did not create an account, no further action is required. This link will expire in 24 hours.
+                </p>
+            </div>
+            <div class="footer">
+                <div class="footer-links">
+                    <a href="{{ frontend_url }}">Terms of Service</a> &bull;
+                    <a href="{{ frontend_url }}">Support</a>
+                </div>
+                <div>&copy; 2026 {{ project_name }}. All rights reserved.</div>
+
+                {% if is_subscribed %}
+                <div class="unsubscribe-text">
+                    You're receiving this because you're signed up for our mailing list. <br>
+                    No longer want these? <a href="{{ unsubscribe_url }}"
+                        style="color: #6b7280; text-decoration: underline;">Unsubscribe here</a>.
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
